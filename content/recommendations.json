@@ -1,10 +1,22 @@
 {
   "items": [
     {
+      "name": "المهندس/ عمر الشيخ",
+      "role": {
+        "ar": "مهندس برمجيات - بنك اليمن والكويت",
+        "en": "Software Engineer - Yemen Kuwait Bank"
+      },
+      "text": {
+        "ar": "أوصي بشدة معتصم. بصفته متخصصًا في الدعم الفني ومهندس الشبكات، فهو يتمتع بخبرة عملية شاملة تعمل على سد الفجوة بين احتياجات المستخدم النهائي والبنية التحتية القوية للشبكة. يتمتع معتصم بقدرة قوية على حل المشكلات المعقدة بكفاءة مع الحفاظ على بيئات شبكة مستقرة وآمنة. إن فهمه العميق لكيفية تأثير التكنولوجيا على كل من الأشخاص والأنظمة يجعله رصيدًا حقيقيًا لأي فريق تكنولوجيا معلومات أو فريق هندسي. أي منظمة ستكون محظوظة بوجوده",
+        "en": "I highly recommend Moatasem. As a dedicated Technical Support and Network Engineer, he brings a well-rounded and hands-on expertise that bridges the gap between end-user needs and robust network infrastructure. Moatasem has a strong capability in resolving complex issues efficiently while maintaining stable and secure network environments. His deep understanding of how technology impacts both people and systems makes him a true asset to any IT or engineering team. Any organization would be fortunate to have him"
+      },
+      "link": "https://www.linkedin.com/in/engalshikh/"
+    },
+    {
       "name": "المهندس / مساوى الأهدل",
       "role": {
-        "ar": "مهندس أول شبكات وحماية",
-        "en": "Senior network and security engineer"
+        "ar": "مهندس أول شبكات وحماية - بنك اليمن والكويت",
+        "en": "Senior network and security engineer- Yemen Kuwait Bank"
       },
       "text": {
         "ar": "ويسعدني أن أوصي بمعتصم المسني، الذي أتيحت لي الفرصة للعمل معه في بنك اليمن والكويت.\n\nمعتصم استباقي ويمكن الاعتماد عليه وموجه نحو الحلول، ويتمتع بمهارات اتصال قوية ونهج عملي للدعم الفني.\n\nيأخذ زمام المبادرة في تصعيد المشكلات المتعلقة بالشبكة ويعمل بشكل وثيق لاستكشاف الأخطاء وإصلاحها وحلها.\n\nوهو ملتزم أيضًا بتطوير مهاراته في مجال الشبكات والأمن من خلال الدراسة الذاتية والممارسة العملية مع أجهزة الشبكة وجدران الحماية.\n\nأقدر تفانيه واستعداده للتعلم، وأتمنى له النجاح المستمر في مسيرته المهنية.",
