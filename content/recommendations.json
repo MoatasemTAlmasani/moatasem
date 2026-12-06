@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "name": "المهندس / مساوى الأهدل",
+      "role": {
+        "ar": "مهندس أول شبكات وحماية",
+        "en": "Senior network and security engineer"
+      },
+      "text": {
+        "ar": "ويسعدني أن أوصي بمعتصم المسني، الذي أتيحت لي الفرصة للعمل معه في بنك اليمن والكويت.\n\nمعتصم استباقي ويمكن الاعتماد عليه وموجه نحو الحلول، ويتمتع بمهارات اتصال قوية ونهج عملي للدعم الفني.\n\nيأخذ زمام المبادرة في تصعيد المشكلات المتعلقة بالشبكة ويعمل بشكل وثيق لاستكشاف الأخطاء وإصلاحها وحلها.\n\nوهو ملتزم أيضًا بتطوير مهاراته في مجال الشبكات والأمن من خلال الدراسة الذاتية والممارسة العملية مع أجهزة الشبكة وجدران الحماية.\n\nأقدر تفانيه واستعداده للتعلم، وأتمنى له النجاح المستمر في مسيرته المهنية.",
+        "en": "I am pleased to recommend Moatasem Almasani, whom I have had the opportunity to work with at Yemen Kuwait Bank.\n\nMoatasem is proactive, dependable, and solution-oriented, with strong communication skills and a practical approach to technical support. \n\nHe takes initiative in escalating network-related issues and works closely  to troubleshoot and resolve them.\n\nHe is also committed to developing his networking and security skills through self-study and hands-on practice with network devices and firewalls.\n\nI appreciate his dedication and willingness to learn, and I wish him continued success in his professional career."
+      },
+      "link": "https://www.linkedin.com/in/mosawa-alahdal/"
+    },
+    {
       "name": "الأستاذ/ علي حنينة",
       "role": {
         "ar": "مساعد المدير العام - مدير تقنية المعلومات - بنك اليمن والكويت",
