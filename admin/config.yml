@@ -221,6 +221,32 @@ collections:
                   - {name: ar, label: العربية, widget: string}
                   - {name: en, label: English, widget: string, required: false}
 
+      - name: recommendations
+        label: التوصيات
+        file: content/recommendations.json
+        description: "انسخ نص التوصية من LinkedIn وأضف اسم صاحبها (بإذنه). القسم يظهر تلقائياً عند إضافة أول توصية."
+        fields:
+          - name: items
+            label: القائمة
+            widget: list
+            add_to_top: true
+            summary: "{{fields.name}}"
+            fields:
+              - {name: name, label: اسم صاحب التوصية, widget: string}
+              - name: role
+                label: منصبه وجهة عمله
+                widget: object
+                fields:
+                  - {name: ar, label: العربية, widget: string, required: false}
+                  - {name: en, label: English, widget: string, required: false}
+              - name: text
+                label: نص التوصية
+                widget: object
+                fields:
+                  - {name: ar, label: العربية, widget: text, required: false}
+                  - {name: en, label: English, widget: text, required: false}
+              - {name: link, label: رابط ملفه على LinkedIn (اختياري), widget: string, required: false}
+
       - name: learning
         label: أتعلّمه حالياً
         file: content/learning.json

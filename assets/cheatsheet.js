@@ -7,7 +7,7 @@ var n=document.getElementById("cs-name").value.trim(),m=document.getElementById(
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){st.textContent="أدخل بريداً إلكترونياً صحيحاً.";st.className="err";document.getElementById("cs-email").focus();return}
 var fd=new FormData();fd.append("name",n||"-");fd.append("email",m);fd.append("source","cheatsheet");
 fd.append("_subject","تحميل ملف الأوامر — "+m);fd.append("_template","table");fd.append("_captcha","false");
-fd.append("_autoresponse","شكراً لتحميلك ملف أهم أوامر FortiGate وCisco. يمكنك تحميله في أي وقت من: https://moatasem.vercel.app/assets/network-commands-cheatsheet.pdf — معتصم طارق هاشم");
+fd.append("_autoresponse","شكراً لتحميلك ملف أهم أوامر FortiGate وCisco. يمكنك تحميله في أي وقت من: https://moatasem.vercel.app/assets/network-commands-cheatsheet.pdf — معتصم المسني");
 busy=true;st.textContent="جارٍ الإرسال…";st.className="";
 fetch("https://formsubmit.co/ajax/eng.moatasem.almasani@gmail.com",{method:"POST",body:fd,headers:{Accept:"application/json"}})
 .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})

@@ -9,6 +9,7 @@ const ICONS=J('content/icons.json');
 const svg=(n,sw)=>n&&ICONS[n]?`<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw||1.7}" viewbox="0 0 24 24">${ICONS[n]}</svg>`:'';
 const bi=(tag,cls,v,lang,extra)=>{v=v||{ar:'',en:''};return `<${tag}${cls?` class="${cls}"`:''}${extra||''} data-ar="${esc(v.ar)}" data-en="${esc(v.en)}">${esc(v[lang]||v.ar||'')}</${tag}>`};
 const items=(n)=>J(`content/${n}.json`).items||[];
+const bf=(v)=>({ar:(v&&(v.ar||v.en))||'',en:(v&&(v.en||v.ar))||''});
 const R={
  certs:(l)=>items('certs').map(i=>{const key=i.key||slug(i.title),opt=i.optional||!i.pdf,b=i.badge&&(i.badge.ar||i.badge.en)?bi('span','cert-badge',i.badge,l):'';
   return `<div class="cert-item${i.featured?' featured':''}${i.more?' cert-more':''}" data-cat="${esc(i.category)}"><span aria-hidden="true" class="cert-ic">${svg('medal',1.6)}</span><p class="cert-title">${esc(i.title)}</p>${b}<p class="cert-org"><span>${esc(i.issuer)}</span> — <span>${esc(i.date)}</span></p><div class="cert-actions"${opt?' hidden':''}><a class="cert-btn cert-btn-primary" data-cert="${esc(key)}"${opt?' data-optional':''} href="${esc(i.pdf||`/assets/certs/${key}.pdf`)}" rel="noopener noreferrer" target="_blank"><span data-ar="عرض الشهادة" data-en="View Certificate">${l==='ar'?'عرض الشهادة':'View Certificate'}</span></a></div></div>`}).join('\n'),
@@ -16,6 +17,7 @@ const R={
  skills:(l)=>items('skills').map(i=>`<div class="skill-card" style="order:${i.order||0}"><div class="skill-head"><span aria-hidden="true" class="skill-ic">${svg(i.icon)}</span>${bi('b','',i.title,l)}</div><div class="tags">${(i.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('\n'),
  projects:(l,f)=>items('projects').map(i=>`<div class="work-card"><div class="work-head"><span aria-hidden="true" class="work-ic">${svg(i.icon)}</span>${bi('h3','',i.title,l)}</div>${bi('span','work-tag',i.tag,l)}${bi('p','work-p',i.text,l)}${f==='en'&&(i.stack||[]).length?`<div aria-label="نطاق العمل والتقنيات" class="work-stack">${i.stack.map(k=>(k.ar===k.en?`<span>${esc(k.ar)}</span>`:bi('span','',k,l))).join('')}</div>`:''}</div>`).join('\n'),
  learning:(l)=>items('learning').map(i=>`<div class="work-card"><div class="work-head">${bi('h3','',i.title,l)}</div>${bi('span','status status-'+(i.state||'progress'),i.status,l)}${bi('p','work-p',i.text,l)}</div>`).join('\n'),
+ recs:(l)=>items('recommendations').map(i=>`<figure class="rec">${bi('blockquote','',bf(i.text),l)}<figcaption><b>${esc(i.name)}</b>${bi('span','',bf(i.role),l)}${i.link?`<a href="${esc(i.link)}" rel="noopener noreferrer" target="_blank">LinkedIn</a>`:''}</figcaption></figure>`).join('\n'),
  education:(l)=>items('education').map(i=>`<div class="edu-card"><span aria-hidden="true" class="edu-ic">${svg(i.icon)}</span><div class="edu-body">${bi('h3','',i.title,l)}${bi('p','edu-org',i.org,l)}${bi('p','edu-loc',i.place,l)}${bi('p','edu-date',i.date,l)}</div></div>`).join('\n'),
 };
 // ---------- Markdown مصغّر ----------
@@ -56,7 +58,7 @@ const head=(title,desc,p,extra,og)=>`<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${B}${p}">
-<meta property="og:image" content="${B}/assets/og-image.jpeg?v=1">
+<meta property="og:image" content="${B}/assets/og-image.jpeg?v=2">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -69,11 +71,11 @@ ${extra||''}
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 `;
-const bar=(cur)=>{const a=(h,t,k)=>`<a href="${h}"${cur===k?' aria-current="page"':''}>${t}</a>`;return `<header class="bar"><div class="bar-in"><a class="brand" href="/">معتصم طارق هاشم</a>
+const bar=(cur)=>{const a=(h,t,k)=>`<a href="${h}"${cur===k?' aria-current="page"':''}>${t}</a>`;return `<header class="bar"><div class="bar-in"><a class="brand" href="/">معتصم المسني</a>
 <nav aria-label="التنقل">${a('/','الرئيسية','')}${a('/articles/','المقالات','a')}${a('/tools/','الأدوات','t')}${a('/cheatsheet/','ملف مجاني','c')}${a('/#contact','تواصل','')}</nav>
 <button class="tbtn" id="tt" type="button" aria-label="تبديل المظهر">◐</button></div></header>
 `};
-const FOOT=`<footer>© 2026 معتصم طارق هاشم · <a href="/">الرئيسية</a> · <a href="/en/" lang="en" hreflang="en">English</a></footer>
+const FOOT=`<footer>© 2026 معتصم المسني · <a href="/">الرئيسية</a> · <a href="/en/" lang="en" hreflang="en">English</a></footer>
 <script src="/assets/shared.js"></script>
 </body></html>`;
 const CTA=`<aside class="cta"><b>تحتاج مساعدة في شبكتك أو أنظمتك؟</b><p>أعمل في الشبكات والدعم الفني وإدارة الأنظمة. راسلني وأرد عليك.</p><a class="btn" href="/#contact">تواصل معي</a> <a class="btn o" href="/tools/">جرّب أدوات الشبكات</a></aside>`;
@@ -90,21 +92,23 @@ function build(){
   t=t.replace(/<!--cms:(\w+)-->[\s\S]*?<!--\/cms:\1-->/g,(m,n)=>`<!--cms:${n}-->${n==='notes'?notes:R[n]?R[n]('ar',fk):''}<!--/cms:${n}-->`);
   t=t.replace(/\/\*cms:certlinks\*\/[\s\S]*?\/\*\/cms:certlinks\*\//,'/*cms:certlinks*/\n'+certs.map(i=>`  ${JSON.stringify(i.key||slug(i.title))}: ${JSON.stringify(i.link||'')}`).join(',\n')+'\n/*/cms:certlinks*/');
   t=t.replace(/(عرض كل الشهادات|View all certificates) \(\d+\)/g,`$1 (${certs.length})`);
+  t=t.replace(/data-to="\d+" data-n="certs">\d+/,`data-to="${certs.length}" data-n="certs">${certs.length}`).replace(/data-to="\d+" data-n="articles">\d+/,`data-to="${A.length}" data-n="articles">${A.length}`);
+  if(!items('recommendations').length)t=t.replace(/<section[^>]*class="rec-sec"[\s\S]*?<\/section>\n?/,'');
   fs.writeFileSync(path.join(OUT,f),t)}
  fs.mkdirSync(path.join(OUT,'articles'),{recursive:true});
  A.forEach((a,k)=>{const p='/articles/'+a.slug,rel=A.filter(x=>x!==a).slice(0,3).map(x=>`<a class="card" href="/articles/${x.slug}"><b>${esc(x.title)}</b><span class="d">${esc(x.desc)}</span></a>`).join('');
-  const art={'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.desc,inLanguage:'ar',datePublished:a.date,dateModified:a.date,mainEntityOfPage:B+p,image:B+'/assets/og-image.jpeg',author:{'@type':'Person',name:'معتصم طارق هاشم',url:B+'/'},publisher:{'@type':'Person',name:'معتصم طارق هاشم',url:B+'/'}};
+  const art={'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.desc,inLanguage:'ar',datePublished:a.date,dateModified:a.date,mainEntityOfPage:B+p,image:B+'/assets/og-image.jpeg',author:{'@type':'Person',name:'معتصم المسني',url:B+'/'},publisher:{'@type':'Person',name:'معتصم المسني',url:B+'/'}};
   const bc={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'الرئيسية',item:B+'/'},{'@type':'ListItem',position:2,name:'المقالات',item:B+'/articles/'},{'@type':'ListItem',position:3,name:a.title,item:B+p}]};
-  fs.writeFileSync(path.join(OUT,'articles',a.slug+'.html'),head(a.title+' | معتصم هاشم',a.desc,p,ld(art)+'\n'+ld(bc),'article')+bar('a')+`<main id="main" class="wrap"><article>
+  fs.writeFileSync(path.join(OUT,'articles',a.slug+'.html'),head(a.title+' | معتصم المسني',a.desc,p,ld(art)+'\n'+ld(bc),'article')+bar('a')+`<main id="main" class="wrap"><article>
 <nav class="meta" aria-label="مسار الصفحة"><a href="/">الرئيسية</a> › <a href="/articles/">المقالات</a></nav>
 <p class="eyebrow">شبكات وأنظمة</p><h1>${esc(a.title)}</h1>
-<p class="meta"><time datetime="${a.date}">${arDate(a.date)}</time> · بقلم معتصم طارق هاشم</p>
+<p class="meta"><time datetime="${a.date}">${arDate(a.date)}</time> · بقلم معتصم المسني</p>
 <p class="lede">${esc(a.desc)}</p>
 ${a.body}
 </article>${CTA}
 <h2>مقالات ذات صلة</h2><div class="cards">${rel}</div></main>
 `+FOOT)});
- fs.writeFileSync(path.join(OUT,'articles/index.html'),head('مقالات الشبكات والدعم الفني | معتصم هاشم','ملاحظات عملية من الميدان: شبكات وأنظمة ودعم فني وتشخيص أعطال.','/articles/',ld({'@context':'https://schema.org','@type':'CollectionPage',name:'مقالات الشبكات والدعم الفني',url:B+'/articles/',inLanguage:'ar'}))+bar('a')+`<main id="main" class="wrap wide"><p class="eyebrow">المقالات</p><h1>ملاحظات من الميدان</h1><p class="lede">خطوات تشخيص وأوامر جرّبتها في عملي مع الشبكات والأنظمة.</p><div class="cards">${A.map(a=>`<a class="card" href="/articles/${a.slug}"><span class="eyebrow">مقال</span><b>${esc(a.title)}</b><span class="d">${esc(a.desc)}</span></a>`).join('')}</div>${CTA}</main>
+ fs.writeFileSync(path.join(OUT,'articles/index.html'),head('مقالات الشبكات والدعم الفني | معتصم المسني','ملاحظات عملية من الميدان: شبكات وأنظمة ودعم فني وتشخيص أعطال.','/articles/',ld({'@context':'https://schema.org','@type':'CollectionPage',name:'مقالات الشبكات والدعم الفني',url:B+'/articles/',inLanguage:'ar'}))+bar('a')+`<main id="main" class="wrap wide"><p class="eyebrow">المقالات</p><h1>ملاحظات من الميدان</h1><p class="lede">خطوات تشخيص وأوامر جرّبتها في عملي مع الشبكات والأنظمة.</p><div class="cards">${A.map(a=>`<a class="card" href="/articles/${a.slug}"><span class="eyebrow">مقال</span><b>${esc(a.title)}</b><span class="d">${esc(a.desc)}</span></a>`).join('')}</div>${CTA}</main>
 `+FOOT);
  const u=(p,pr,alt,d)=>`  <url>\n    <loc>${B}${p}</loc>\n    <lastmod>${d||new Date().toISOString().slice(0,10)}</lastmod>\n    <priority>${pr}</priority>\n${alt?`    <xhtml:link rel="alternate" hreflang="ar" href="${B}/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${B}/en/"/>\n`:''}  </url>\n`;
  fs.writeFileSync(path.join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+u('/',1.0,1)+u('/en/',0.9,1)+u('/articles/',0.8)+A.map(a=>u('/articles/'+a.slug,0.7,0,a.date)).join('')+u('/tools/',0.8)+u('/cheatsheet/',0.7)+'</urlset>\n');
