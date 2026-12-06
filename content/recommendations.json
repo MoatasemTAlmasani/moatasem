@@ -1,3 +1,16 @@
 {
-  "items": []
+  "items": [
+    {
+      "name": "الأستاذ/ علي حنينة",
+      "role": {
+        "ar": "مساعد المدير العام - مدير تقنية المعلومات - بنك اليمن والكويت",
+        "en": "Assistant General Manager - Director of Information Technology - Yemen KuwaitBank"
+      },
+      "text": {
+        "ar": "يسعدني أن أوصي بمعتصم، الذي أظهر احترافية وتفانيًا ومهارات فنية قوية في دعم تكنولوجيا المعلومات داخل القطاع المصرفي.\n\nخلال عمله، شارك في تقديم الدعم الفني، واستكشاف مشكلات الأجهزة والبرامج وإصلاحها، وتثبيت وتكوين أنظمة التشغيل والبرامج المطلوبة، ودعم الأنظمة المصرفية وعمليات الصراف. وقد ساهم أيضًا في اختبار النظام، وتثبيت شهادة الأمان، وضمان التشغيل السلس لخدمات تكنولوجيا المعلومات.\n\nمعتصم ملتزم ويمكن الاعتماد عليه ويتمتع بنهج عملي لحل المشكلات، ورغبة في التعلم، واهتمام قوي بتطوير خبرته في دعم تكنولوجيا المعلومات والتواصل.\n\nأقدر جهوده وتفانيه، ولديه القدرة على تقديم مساهمة قيمة لأي فريق لتكنولوجيا المعلومات. أوصي به بكل ثقة للحصول على فرص في دعم تكنولوجيا المعلومات وهندسة الشبكات والبنية التحتية لتكنولوجيا المعلومات.\n\nأتمنى له النجاح المستمر في مسيرته المهنية.",
+        "en": "I am pleased to recommend Moatasem , who has demonstrated professionalism, dedication, and strong technical skills in IT Support within the banking sector.\n\nDuring his work, he has been involved in providing technical support, troubleshooting hardware and software issues, installing and configuring operating systems and required software, and supporting banking systems and teller operations. He has also contributed to system testing, security certificate installation, and ensuring the smooth operation of IT services.\n\nMoatasem is a committed and dependable professional with a practical approach to problem-solving, a willingness to learn, and a strong interest in developing his expertise in IT support and  networking .\n\nI appreciate his efforts and dedication, and I believe he has the potential to make a valuable contribution to any IT team. I confidently recommend him for opportunities in IT Support, Network Engineering, and IT Infrastructure.\n\nI wish him continued success in his professional career."
+      },
+      "link": "https://www.linkedin.com/in/ali-honina-4b280662"
+    }
+  ]
 }
