@@ -1,0 +1,15 @@
+.has-net-portrait .profile-row .avatar{display:none}
+.net-portrait{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto 18px}
+.net-portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.net-portrait line{fill:none;vector-effect:non-scaling-stroke}
+.net-portrait .wire{stroke:var(--line);stroke-width:1.5px;stroke-dasharray:100;animation:net-draw 1s ease-out calc(.3s + var(--i)*.12s) both}
+.net-portrait .packet{stroke:var(--signal);stroke-width:3px;stroke-linecap:round;stroke-dasharray:4 200;opacity:0;animation:net-travel 3s linear calc(1.6s + var(--i)*.45s) infinite}
+.net-photo{position:absolute;inset:25%;border-radius:50%;padding:4px;background:var(--signal);animation:net-in 1.1s cubic-bezier(.16,1,.3,1) both,net-glow 3.5s ease-in-out 1.2s infinite}
+.net-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
+.net-node{position:absolute;translate:-50% -50%;white-space:nowrap;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(5,14,21,.92);color:#e8f1f7;font:600 .72rem/1.2 "IBM Plex Mono",monospace;animation:net-in .7s cubic-bezier(.16,1,.3,1) calc(.5s + var(--i)*.12s) both,net-bob 4s ease-in-out calc(var(--i)*-.65s) infinite}
+@keyframes net-in{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes net-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes net-travel{0%{stroke-dashoffset:4;opacity:1}100%{stroke-dashoffset:-100;opacity:1}}
+@keyframes net-bob{50%{transform:translateY(-6px)}}
+@keyframes net-glow{50%{box-shadow:0 0 34px var(--signal)}}
+@media (prefers-reduced-motion:reduce){.net-portrait *{animation:none!important}.net-portrait .packet{display:none}}
